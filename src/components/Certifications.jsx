@@ -1,0 +1,42 @@
+import React from 'react';
+import { portfolioData } from '../data/portfolio';
+import { FaCertificate } from 'react-icons/fa';
+
+const Certifications = () => {
+    const { certifications } = portfolioData;
+
+    return (
+        <section id="certifications" className="py-20 bg-slate-900/30">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-3xl font-bold font-outfit text-white mb-12 flex items-center justify-end">
+                    Certifications
+                    <span className="w-2 h-8 bg-pink-500 ml-4 rounded-full"></span>
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {certifications.map((cert, index) => (
+                        <div key={index} className="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-bl-full -mr-4 -mt-4 transition-all duration-300 group-hover:scale-110"></div>
+
+                            <div className="flex items-center mb-6">
+                                <FaCertificate className="text-pink-500 text-3xl mr-4" />
+                                <h3 className="text-xl font-bold text-white leading-tight">{cert.title}</h3>
+                            </div>
+
+                            <ul className="space-y-2">
+                                {cert.description.map((item, i) => (
+                                    <li key={i} className="flex items-start text-slate-400 text-sm">
+                                        <span className="mr-2 mt-1.5 w-1 h-1 bg-pink-500/50 rounded-full"></span>
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Certifications;

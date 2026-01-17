@@ -1,0 +1,43 @@
+import React from 'react';
+import { portfolioData } from '../data/portfolio';
+import { FaGraduationCap } from 'react-icons/fa';
+
+const Education = () => {
+    const { education } = portfolioData;
+
+    return (
+        <section id="education" className="py-20 relative">
+            {/* Background decoration */}
+            <div className="absolute left-0 bottom-0 w-full h-1/2 bg-gradient-to-t from-slate-900 to-transparent -z-10"></div>
+
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 className="text-3xl font-bold font-outfit text-white mb-16 text-center">
+                    Education History
+                </h2>
+
+                <div className="space-y-8">
+                    {education.map((edu, index) => (
+                        <div key={index} className="glass-card p-6 md:p-8 rounded-xl flex flex-col md:flex-row gap-6 items-start md:items-center hover:bg-slate-800/50 transition-colors duration-300">
+                            <div className="flex-shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <FaGraduationCap size={24} />
+                            </div>
+
+                            <div className="flex-grow">
+                                <h3 className="text-xl font-bold text-white mb-1">{edu.institution}</h3>
+                                <p className="text-indigo-300 font-medium mb-2">{edu.degree}</p>
+                                <div className="flex flex-wrap gap-4 text-sm text-slate-400">
+                                    <span className="flex items-center">
+                                        <span className="w-1.5 h-1.5 bg-slate-600 rounded-full mr-2"></span>
+                                        {edu.period}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Education;
