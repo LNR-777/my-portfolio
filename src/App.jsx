@@ -11,7 +11,7 @@ import Contact from './components/Contact';
 
 function App() {
   return (
-    <div className="bg-[#0f172a] min-h-screen text-slate-200 selection:bg-sky-500/30">
+    <div className="bg-slate-50 dark:bg-[#0f172a] min-h-screen text-slate-800 dark:text-slate-200 selection:bg-sky-500/30 transition-colors duration-300">
       <Navbar />
       <Hero />
       <About />

@@ -13,15 +13,24 @@ export const portfolioData = {
     },
     experience: [
         {
+            role: "Java Developer Intern",
+            company: "Profound Edutech Pvt Limited",
+            period: "Jul 2024 - Feb 2025",
+            description: [
+                "Engineered and maintained backend applications utilizing Core Java and related frameworks.",
+                "Participated in the full software development lifecycle to successfully deliver assigned projects on schedule.",
+                "Demonstrated strong problem-solving abilities, punctuality, and a dedication to writing clean, efficient code."
+            ]
+        },
+        {
             role: "Intern (Java Developer)",
             company: "Oza Robotics and Information Technology",
             period: "Mar 2023 - Apr 2023",
             description: [
-                "Learned and practiced core Java concepts including OOPs, File handling, and Multithreading.",
-                "Worked on mini-projects to apply java programming skills in real-time scenarios.",
-                "Gained hands-on experience with both Eclipse and IntelliJ IDEs and basic debugging techniques.",
-                "Practiced in coding tasks, daily reviews, and technical discussion to strengthen problem solving abilities.",
-                "Improved code quality through clean coding practices and Java standards."
+                "Developed core Java applications leveraging OOPs concepts, File Handling, and Multithreading.",
+                "Built and deployed mini-projects to solve real-time developer scenarios, enhancing hands-on programming skills.",
+                "Collaborated in daily code reviews and technical discussions with senior developers.",
+                "Gained proficiency with Eclipse and IntelliJ IDEs while applying strict Java coding standards and debugging techniques."
             ]
         }
     ],
@@ -76,7 +85,7 @@ export const portfolioData = {
     },
     projects: [
         {
-            title: "E-commerce Website",
+            title: "E-commerce Application",
             period: "Oct 2024 - Jan 2025",
             description: "Developed a full-fledged e-commerce website with features such as product management, user authentication, shopping cart, and order processing.",
             techStack: ["Spring Boot", "HTML", "CSS", "Bootstrap", "Thymeleaf", "MySQL"],
@@ -84,17 +93,20 @@ export const portfolioData = {
                 "Backend Development: Built using Spring Boot for robust server-side logic and MySQL for efficient data management.",
                 "Frontend Development: Designed with HTML, CSS, Bootstrap, and Thymeleaf for a responsive and user-friendly interface.",
                 "Key Features: User authentication (sign-up/login/logout), Product management (add/edit/delete products), Shopping cart for managing items, Order processing with status updates."
-            ]
+            ],
+            gitUrl: "https://github.com/LNR-777/E_commerceApplication"
         },
         {
-            title: "Front end of Job searching website",
-            period: "Feb 2023 - May 2023",
-            description: "Designed and developed a responsive front-end project using HTML, CSS, and Bootstrap.",
-            techStack: ["HTML", "CSS", "Bootstrap"],
+            title: "Employee Leave Management System",
+            period: "Early 2025",
+            description: "Built full-stack app using Spring Boot, MySQL, HTML, CSS, JavaScript.",
+            techStack: ["Spring Boot", "MySQL", "HTML", "CSS", "JavaScript"],
             details: [
-                "Created a user interface with clean and modern design elements.",
-                "Implemented interactive features and utilized Bootstrap's grid system for a seamless and consistent user experience."
-            ]
+                "Implemented role-based login (Manager & Employee).",
+                "Designed leave approval workflow and tracking system.",
+                "Integrated calendar view and modern UI design."
+            ],
+            gitUrl: "https://github.com/LNR-777/employee-leave-management"
         },
         {
             title: "ATM Simulator System",
@@ -103,7 +115,8 @@ export const portfolioData = {
             techStack: ["Core Java", "Swing", "AWT", "MySQL"],
             details: [
                 "The system has functions like opening bank accounts, deposits, withdrawals, mini-statements, and PIN changes."
-            ]
+            ],
+            gitUrl: "https://github.com/LNR-777/atmSimulator"
         }
     ]
 };
