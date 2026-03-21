@@ -1,6 +1,7 @@
 {
   "name": "my-portfolio",
   "private": true,
+  "homepage": "https://LNR-777.github.io/my-portfolio",
   "version": "0.0.0",
   "scripts": {
     "dev": "vite",

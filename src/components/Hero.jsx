@@ -137,7 +137,7 @@ const Hero = () => {
                                 Get In Touch
                             </a>
                             <a
-                                href="/lakhan-resume.pdf"
+                                href={`${import.meta.env.BASE_URL}lakhan-resume.pdf`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-8 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-slate-800 dark:text-white font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 inline-block"
