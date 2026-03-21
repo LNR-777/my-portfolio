@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolio';
 import { FaGithub, FaLinkedin, FaGlobe, FaEnvelope } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { WEB3FORMS_ACCESS_KEY } from '../config/automation';
+import { X } from 'lucide-react';
 
 const TerminalWindow = () => {
     return (
@@ -40,6 +42,9 @@ const TerminalWindow = () => {
 
 const Hero = () => {
     const { personalInfo } = portfolioData;
+    const [showResumeModal, setShowResumeModal] = useState(false);
+    const [resumeData, setResumeData] = useState({ name: '', email: '' });
+    const [status, setStatus] = useState('idle');
 
     const getIcon = (iconName) => {
         switch (iconName) {
@@ -50,6 +55,57 @@ const Hero = () => {
         }
     };
 
+    const handleResumeSubmit = async (e) => {
+        e.preventDefault();
+        setStatus('loading');
+        
+        const triggerDownload = () => {
+            const link = document.createElement('a');
+            link.href = `${import.meta.env.BASE_URL}lakhan-resume.pdf`;
+            link.download = "Lakhan-Reddy-Resume.pdf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        try {
+            // Attempt to send data to Web3Forms
+            await fetch("https://api.web3forms.com/submit", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: "Someone Downloaded Your Resume!",
+                    from_name: resumeData.name,
+                    email: resumeData.email,
+                    message: `${resumeData.name} (${resumeData.email}) just downloaded your resume from the portfolio website!`,
+                })
+            }).catch(() => console.warn("Webhook unavailable, bypassing..."));
+            
+            setStatus('success');
+            triggerDownload();
+
+            setTimeout(() => {
+                setShowResumeModal(false);
+                setStatus('idle');
+                setResumeData({ name: '', email: '' });
+            }, 1500);
+        } catch (error) {
+            console.error("Resume download tracking failed:", error);
+            setStatus('success'); // Still show success so user isn't punished
+            triggerDownload();    // Give them the resume anyway!
+            
+            setTimeout(() => {
+                setShowResumeModal(false);
+                setStatus('idle');
+                setResumeData({ name: '', email: '' });
+            }, 1500);
+        }
+    };
+
     return (
         <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 pb-10">
             {/* Background Elements */}
@@ -57,6 +113,47 @@ const Hero = () => {
                 <div className="absolute top-20 left-10 w-72 h-72 bg-sky-500/10 dark:bg-sky-500/20 rounded-full blur-[100px] animate-pulse"></div>
                 <div className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '2s' }}></div>
             </div>
+
+            {/* Resume Download Modal */}
+            <AnimatePresence>
+                {showResumeModal && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm">
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            className="bg-white dark:bg-slate-800 w-full max-w-md p-8 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 relative"
+                        >
+                            <button
+                                onClick={() => setShowResumeModal(false)}
+                                className="absolute top-6 right-6 p-2 bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-full transition-colors"
+                            >
+                                <X size={20} />
+                            </button>
+                            <h3 className="text-2xl font-bold font-outfit text-slate-900 dark:text-white mb-2">Download Resume</h3>
+                            <p className="text-slate-600 dark:text-slate-400 mb-6 font-medium">Please enter your details to view and download my complete resume.</p>
+                            
+                            <form onSubmit={handleResumeSubmit} className="space-y-4 text-left">
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Full Name</label>
+                                    <input required type="text" value={resumeData.name} onChange={(e) => setResumeData({...resumeData, name: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all outline-none text-slate-900 dark:text-white" placeholder="John Doe" />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Email Address</label>
+                                    <input required type="email" value={resumeData.email} onChange={(e) => setResumeData({...resumeData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all outline-none text-slate-900 dark:text-white" placeholder="john@company.com" />
+                                </div>
+                                <button
+                                    type="submit"
+                                    disabled={status === 'loading' || status === 'success'}
+                                    className="w-full py-4 mt-4 bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-sky-500/25 disabled:opacity-70 disabled:cursor-not-allowed text-lg"
+                                >
+                                    {status === 'loading' ? 'Processing...' : status === 'success' ? 'Downloading...' : 'Download PDF'}
+                                </button>
+                            </form>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -136,14 +233,12 @@ const Hero = () => {
                             >
                                 Get In Touch
                             </a>
-                            <a
-                                href={`${import.meta.env.BASE_URL}lakhan-resume.pdf`}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <button
+                                onClick={() => setShowResumeModal(true)}
                                 className="px-8 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full text-slate-800 dark:text-white font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 inline-block"
                             >
                                 Download Resume
-                            </a>
+                            </button>
                         </motion.div>
                     </div>
 
@@ -158,4 +253,4 @@ const Hero = () => {
     );
 };
 
-export default Hero
+export default Hero;
