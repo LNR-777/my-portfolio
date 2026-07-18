@@ -26,9 +26,9 @@ const TerminalWindow = () => {
             <div className="p-6 font-mono text-sm sm:text-base leading-relaxed text-slate-300 text-left overflow-x-auto">
                 <p><span className="text-pink-500">public class</span> <span className="text-yellow-300">Developer</span> {'{'}</p>
                 <p className="ml-4 mt-2"><span className="text-pink-500">String</span> name = <span className="text-green-400">"Lakhan Reddy"</span>;</p>
-                <p className="ml-4"><span className="text-pink-500">String</span> role = <span className="text-green-400">"Full Stack Java Developer"</span>;</p>
+                <p className="ml-4"><span className="text-pink-500">String</span> role = <span className="text-green-400">"Software Engineer"</span>;</p>
                 <p className="ml-4 mt-2"><span className="text-sky-400">List</span>&lt;<span className="text-pink-500">String</span>&gt; tech = Arrays.asList(</p>
-                <p className="ml-8 text-green-400">"Java", "Spring Boot", "React", "AWS"</p>
+                <p className="ml-8 text-green-400">"Java", "Spring Boot", "Microservices", "Docker", "SQL"</p>
                 <p className="ml-4">);</p>
                 <br/>
                 <p className="ml-4"><span className="text-pink-500">public void</span> <span className="text-yellow-300">buildAwesomeThings</span>() {'{'}</p>

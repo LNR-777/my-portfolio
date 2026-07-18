@@ -19,8 +19,15 @@ const Certifications = () => {
                             <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-bl-full -mr-4 -mt-4 transition-all duration-300 group-hover:scale-110"></div>
 
                             <div className="flex items-center mb-6">
-                                <FaCertificate className="text-pink-600 dark:text-pink-500 text-3xl mr-4" />
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">{cert.title}</h3>
+                                <FaCertificate className="text-pink-600 dark:text-pink-500 text-3xl mr-4 flex-shrink-0" />
+                                <div>
+                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">{cert.title}</h3>
+                                    {(cert.issuer || cert.year) && (
+                                        <p className="text-pink-600 dark:text-pink-400 text-sm font-medium mt-1">
+                                            {cert.issuer} {cert.year && `• ${cert.year}`}
+                                        </p>
+                                    )}
+                                </div>
                             </div>
 
                             <ul className="space-y-2">

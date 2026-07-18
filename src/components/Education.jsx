@@ -30,6 +30,12 @@ const Education = () => {
                                         <span className="w-1.5 h-1.5 bg-slate-600 rounded-full mr-2"></span>
                                         {edu.period}
                                     </span>
+                                    {edu.score && (
+                                        <span className="flex items-center">
+                                            <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-2"></span>
+                                            {edu.score}
+                                        </span>
+                                    )}
                                 </div>
                             </div>
                         </div>
