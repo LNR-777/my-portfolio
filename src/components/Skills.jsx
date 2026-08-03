@@ -43,29 +43,32 @@ const Skills = () => {
                     variants={containerVariants}
                     className="bg-white dark:bg-slate-800/80 p-8 md:p-10 rounded-2xl border-t-4 border-t-sky-500 shadow-xl dark:shadow-none border border-slate-200 dark:border-slate-700/50 backdrop-blur-md transition-colors duration-300"
                 >
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {skills.technical.map((cat, index) => (
-                            <motion.div
-                                variants={itemVariants}
-                                whileHover={{ y: -5 }}
-                                key={index}
-                                className="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-sky-500/30 transition-all duration-300 flex flex-col group"
-                            >
-                                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center">
-                                    <span className="w-1.5 h-5 bg-sky-500 mr-2 rounded-full"></span>
-                                    {cat.category}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {Object.entries(skills.categories).map(([category, items], catIndex) => (
+                            <div key={catIndex} className="bg-slate-50/50 dark:bg-slate-900/40 p-6 rounded-xl border border-slate-200 dark:border-slate-700 transition-all duration-300">
+                                <h4 className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 capitalize flex items-center">
+                                    <span className="w-1.5 h-4 bg-sky-500 mr-2 rounded-full"></span>
+                                    {category === 'devopsAndTools' ? 'DevOps & Tools' : category.replace(/([A-Z])/g, ' $1')}
                                 </h4>
-                                <div className="flex flex-wrap gap-2 mt-auto">
-                                    {cat.items.map((item, i) => (
-                                        <span
-                                            key={i}
-                                            className="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg border border-slate-200 dark:border-slate-700/60"
+                                <div className="flex flex-wrap gap-2.5">
+                                    {items.map((skill, index) => (
+                                        <motion.div
+                                            variants={itemVariants}
+                                            whileHover={{ scale: 1.05, y: -2 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            key={index}
+                                            className="group relative"
                                         >
-                                            {item}
-                                        </span>
+                                            <div className="absolute inset-0 bg-gradient-to-r from-sky-400 to-indigo-500 rounded-lg blur opacity-0 group-hover:opacity-30 transition duration-300"></div>
+                                            <div className="relative bg-white dark:bg-slate-800 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 group-hover:border-sky-500/50 flex items-center justify-center transition-all duration-300 cursor-default">
+                                                <span className="text-slate-700 dark:text-slate-300 text-sm font-medium tracking-wide group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                                                    {skill}
+                                                </span>
+                                            </div>
+                                        </motion.div>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
 
