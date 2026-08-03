@@ -22,15 +22,38 @@ const Education = () => {
                                 <FaGraduationCap size={24} />
                             </div>
 
-                            <div className="flex-grow">
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{edu.institution}</h3>
-                                <p className="text-indigo-600 dark:text-indigo-300 font-medium mb-2">{edu.degree}</p>
-                                <div className="flex flex-wrap gap-4 text-sm text-slate-500 dark:text-slate-400">
-                                    <span className="flex items-center">
-                                        <span className="w-1.5 h-1.5 bg-slate-600 rounded-full mr-2"></span>
-                                        {edu.period}
-                                    </span>
+                             <div className="flex-grow w-full">
+                                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
+                                    <div>
+                                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{edu.institution}</h3>
+                                        <p className="text-indigo-600 dark:text-indigo-300 font-medium">{edu.degree}</p>
+                                    </div>
+                                    <div className="flex flex-col items-start sm:items-end gap-1.5">
+                                        <span className="text-sm font-semibold text-slate-550 dark:text-slate-400 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700/50">
+                                            {edu.period}
+                                        </span>
+                                        {edu.score && (
+                                            <span className="text-xs font-bold text-indigo-650 dark:text-indigo-400 px-2.5 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 rounded-full border border-indigo-100 dark:border-indigo-900/50">
+                                                {edu.score}
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
+                                {edu.details && edu.details.length > 0 && (
+                                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50">
+                                        <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 mb-2 uppercase tracking-wider">Relevant Coursework</p>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {edu.details.map((detail, idx) => (
+                                                <span 
+                                                    key={idx} 
+                                                    className="text-xs font-medium px-2.5 py-1 bg-slate-50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 rounded-md border border-slate-250 dark:border-slate-700/40"
+                                                >
+                                                    {detail}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}

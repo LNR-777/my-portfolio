@@ -18,9 +18,21 @@ const Certifications = () => {
                         <div key={index} className="glass-card bg-white dark:bg-slate-800/40 p-8 rounded-2xl relative overflow-hidden group border border-slate-200 dark:border-slate-700/50">
                             <div className="absolute top-0 right-0 w-24 h-24 bg-pink-500/10 rounded-bl-full -mr-4 -mt-4 transition-all duration-300 group-hover:scale-110"></div>
 
-                            <div className="flex items-center mb-6">
-                                <FaCertificate className="text-pink-600 dark:text-pink-500 text-3xl mr-4" />
-                                <h3 className="text-xl font-bold text-slate-900 dark:text-white leading-tight">{cert.title}</h3>
+                            <div className="flex justify-between items-start mb-6 gap-2">
+                                <div className="flex items-start">
+                                    <FaCertificate className="text-pink-600 dark:text-pink-500 text-2xl mr-3 mt-1 flex-shrink-0" />
+                                    <div>
+                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">{cert.title}</h3>
+                                        {cert.issuer && (
+                                            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">{cert.issuer}</p>
+                                        )}
+                                    </div>
+                                </div>
+                                {cert.year && (
+                                    <span className="text-xs font-bold text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-900/20 px-2.5 py-1 rounded-full border border-pink-100 dark:border-pink-900/40 whitespace-nowrap">
+                                        {cert.year}
+                                    </span>
+                                )}
                             </div>
 
                             <ul className="space-y-2">

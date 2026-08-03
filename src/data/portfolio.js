@@ -1,7 +1,7 @@
 export const portfolioData = {
     personalInfo: {
         name: "Lakhan Reddy",
-        title: "Computer Engineering Graduate & Java Full Stack Developer",
+        title: "Java Full Stack Developer & Software Engineer",
         email: "lakhanreddy777@gmail.com",
         phone: "+918767854849",
         location: "Pune, India",
@@ -9,28 +9,27 @@ export const portfolioData = {
             { name: "GitHub", url: "https://github.com/LNR-777", icon: "FaGithub" },
             { name: "LinkedIn", url: "https://www.linkedin.com/in/lakhan-reddy-41104024b/", icon: "FaLinkedin" },
         ],
-        summary: "A highly motivated Computer Engineering graduate with a strong interest in software development. I am eager to apply my knowledge of programming, data structures, and problem-solving to real-world projects. Passionate about developing scalable applications, eager to learn new technologies, and contribute effectively to a collaborative team environment."
+        summary: "Software Engineer (2024 graduate) with 8 months of internship experience designing, developing, and validating backend software using Java and Spring Boot. Built and tested 10+ REST APIs for a live product, managed MySQL databases, and collaborated with cross-functional teams. Familiar with Git-based source code management, API design, debugging, and technical documentation."
     },
     experience: [
         {
-            role: "Java Developer Intern",
-            company: "Profound Edutech Pvt Limited",
+            role: "Java Full Stack Developer Intern",
+            company: "Profound Edutech Pvt Ltd, Pune",
             period: "Jul 2024 - Feb 2025",
             description: [
-                "Engineered and maintained backend applications utilizing Core Java and related frameworks.",
-                "Participated in the full software development lifecycle to successfully deliver assigned projects on schedule.",
-                "Demonstrated strong problem-solving abilities, punctuality, and a dedication to writing clean, efficient code."
+                "Designed, developed, and validated 10+ REST APIs using Java and Spring Boot for a live learning platform.",
+                "Built MySQL schemas for user, course, and enrollment modules with proper relationships and query optimization.",
+                "Tested all APIs using Postman — wrote collections covering status codes, response body, and edge cases.",
+                "Assisted in debugging and triaging backend issues to improve application performance and reliability.",
+                "Collaborated with frontend engineers on API contracts, integration issues, and technical documentation."
             ]
         },
         {
-            role: "Intern (Java Developer)",
+            role: "Java Developer Intern",
             company: "Oza Robotics and Information Technology",
             period: "Mar 2023 - Apr 2023",
             description: [
-                "Developed core Java applications leveraging OOPs concepts, File Handling, and Multithreading.",
-                "Built and deployed mini-projects to solve real-time developer scenarios, enhancing hands-on programming skills.",
-                "Collaborated in daily code reviews and technical discussions with senior developers.",
-                "Gained proficiency with Eclipse and IntelliJ IDEs while applying strict Java coding standards and debugging techniques."
+                "Worked on Core Java fundamentals — OOP, exception handling, collections — and built small applications to apply concepts."
             ]
         }
     ],
@@ -39,7 +38,8 @@ export const portfolioData = {
             institution: "Navsahyadri Group of Institutions Faculty of Engineering, Pune",
             degree: "BE - Computer Science And Engineering",
             period: "2020 - 2024",
-            score: "CGPA - 7.01"
+            score: "CGPA - 7.01",
+            details: ["Data Structures", "DBMS", "Operating Systems", "Computer Networks", "OOP with Java"]
         },
         {
             institution: "Shree Anantpal Nutan Vidyalaya Shirur Anantpal",
@@ -57,6 +57,8 @@ export const portfolioData = {
     certifications: [
         {
             title: "Master Diploma in Java Full Stack Development",
+            issuer: "Profound Edutech",
+            year: "2024",
             description: [
                 "Gained hands-on experience in Core Java, OOPs concepts, Collections, Exception Handling, and Multithreading.",
                 "Worked on JDBC, Servlets, JSP, and basics of Spring Boot for backend development.",
@@ -66,18 +68,37 @@ export const portfolioData = {
             ]
         },
         {
-            title: "OCI Devops",
+            title: "Oracle Cloud Infrastructure DevOps Professional",
+            issuer: "Oracle",
+            year: "2025",
             description: [
-                "Configuring and Managing Continuous Integration and Continuous Delivery (CI/CD)",
-                "Using Code and Templates for Provisioning and Configuring Infrastructure"
+                "Configuring and Managing Continuous Integration and Continuous Delivery (CI/CD).",
+                "Using Code and Templates for Provisioning and Configuring Infrastructure."
             ]
         }
     ],
     skills: {
         technical: [
-            "Core Java", "Advanced Java", "JDBC", "OOPs", "Spring Boot",
-            "Hibernate", "HTML", "CSS", "Javascript", "React JS",
-            "MySQL", "SQL", "Git", "GitHub", "AWS (Basic Knowledge)", "JUnit", "DevOps"
+            {
+                category: "Languages",
+                items: ["Java (OOP, Collections, Multithreading, Exception Handling)", "SQL"]
+            },
+            {
+                category: "Backend",
+                items: ["Spring Boot", "Spring MVC", "Spring Security", "REST API Design", "JPA/Hibernate", "JDBC"]
+            },
+            {
+                category: "Database",
+                items: ["MySQL (schema design, joins, indexing, query optimization)"]
+            },
+            {
+                category: "Tools",
+                items: ["Git", "GitHub", "Postman", "Maven", "Docker"]
+            },
+            {
+                category: "Concepts",
+                items: ["Data Structures & Algorithms", "OOP Design Patterns", "MVC Architecture", "Microservices (concepts)"]
+            }
         ],
         soft: [
             "Problem Solving", "Team Collaboration", "Time Management"
@@ -85,26 +106,38 @@ export const portfolioData = {
     },
     projects: [
         {
-            title: "E-commerce Application",
-            period: "Oct 2024 - Jan 2025",
-            description: "Developed a full-fledged e-commerce website with features such as product management, user authentication, shopping cart, and order processing.",
-            techStack: ["Spring Boot", "HTML", "CSS", "Bootstrap", "Thymeleaf", "MySQL"],
+            title: "StratoShop",
+            period: "Feb 2026 - Present",
+            description: "Cloud-native full-stack backend e-commerce platform built with Java, Spring Boot microservices, and DevOps automation.",
+            techStack: ["Java 17", "Spring Boot", "Spring Cloud Gateway", "Eureka Discovery Server", "Spring Security", "JWT", "MySQL", "Docker", "Kubernetes"],
             details: [
-                "Backend Development: Built using Spring Boot for robust server-side logic and MySQL for efficient data management.",
-                "Frontend Development: Designed with HTML, CSS, Bootstrap, and Thymeleaf for a responsive and user-friendly interface.",
-                "Key Features: User authentication (sign-up/login/logout), Product management (add/edit/delete products), Shopping cart for managing items, Order processing with status updates."
+                "Architected a microservices-based system split into Eureka discovery server, Spring Cloud Gateway, and separate backend services (user, product, order).",
+                "Secured routes and services using JWT authentication and Spring Security for secure endpoints.",
+                "Created Docker Compose configurations for local multi-service orchestration and Kubernetes manifests for production-ready deployments."
+            ],
+            gitUrl: "https://github.com/LNR-777/StratoShop"
+        },
+        {
+            title: "E-Commerce Web Application",
+            period: "Jan 2024 - Mar 2024",
+            description: "Full-stack e-commerce application built using Spring Boot, Thymeleaf, MySQL, and Spring Security with admin, product, cart, and order management.",
+            techStack: ["Java", "Spring Boot", "JPA/Hibernate", "MySQL", "REST APIs"],
+            details: [
+                "Built backend modules for product, cart, order, and user authentication with role-based access control.",
+                "Optimized product search using LIKE indexing — reduced response time from ~600ms to ~150ms on 500+ records.",
+                "Designed a normalized MySQL schema across 6 tables with foreign key constraints."
             ],
             gitUrl: "https://github.com/LNR-777/E_commerceApplication"
         },
         {
             title: "Employee Leave Management System",
-            period: "Early 2025",
-            description: "Built full-stack app using Spring Boot, MySQL, HTML, CSS, JavaScript.",
-            techStack: ["Spring Boot", "MySQL", "HTML", "CSS", "JavaScript"],
+            period: "Dec 2025 - Feb 2026",
+            description: "Built a full-stack employee leave management application using Spring Boot, MySQL, HTML, CSS, JavaScript, and Spring Security.",
+            techStack: ["Java", "Spring Boot", "Spring Security", "MySQL", "REST APIs"],
             details: [
-                "Implemented role-based login (Manager & Employee).",
-                "Designed leave approval workflow and tracking system.",
-                "Integrated calendar view and modern UI design."
+                "Developed a role-based leave system — employees apply, managers approve or reject with comments.",
+                "Secured login with Spring Security; separate dashboards per role with data isolation.",
+                "Automated email alerts on leave status changes using JavaMailSender."
             ],
             gitUrl: "https://github.com/LNR-777/employee-leave-management"
         },
@@ -114,9 +147,29 @@ export const portfolioData = {
             description: "Created an ATM Simulator System using Core Java (Swing & AWT) and MySQL.",
             techStack: ["Core Java", "Swing", "AWT", "MySQL"],
             details: [
-                "The system has functions like opening bank accounts, deposits, withdrawals, mini-statements, and PIN changes."
+                "Designed desktop GUI application simulating opening bank accounts, deposits, withdrawals, mini-statements, and PIN changes."
             ],
             gitUrl: "https://github.com/LNR-777/atmSimulator"
+        }
+    ],
+    dailyWork: [
+        {
+            title: "Java DSA Practice",
+            description: "A collection of Data Structures and Algorithms problems solved in Java while preparing for coding interviews and improving problem-solving skills. Includes clean code, optimized approaches, and topic-wise practice.",
+            techStack: ["Java", "Data Structures", "Algorithms", "Problem Solving"],
+            gitUrl: "https://github.com/LNR-777/java-dsa-practice",
+            type: "Interview Prep",
+            language: "Java",
+            updatedAt: "Jun 2026"
+        },
+        {
+            title: "Backend Engineering Notes",
+            description: "Backend engineering concepts, Spring Boot notes, REST APIs, database design, and security fundamentals learned during backend development practice.",
+            techStack: ["Spring Boot", "REST APIs", "Database Design", "Spring Security"],
+            gitUrl: "https://github.com/LNR-777/backend-engineering-notes",
+            type: "Learning Notes",
+            language: "Markdown",
+            updatedAt: "Jun 2026"
         }
     ]
 };

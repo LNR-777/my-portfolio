@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolio';
-import { FaGithub, FaFolder } from 'react-icons/fa';
+import { FaGithub, FaFolder, FaCode, FaBook } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink } from 'lucide-react';
+import { X, ExternalLink, GitBranch, Clock } from 'lucide-react';
 
 const Projects = () => {
-    const { projects } = portfolioData;
+    const { projects, dailyWork } = portfolioData;
     const [selectedProject, setSelectedProject] = useState(null);
 
     // Lock body scroll when modal is open
@@ -93,6 +93,91 @@ const Projects = () => {
                             </div>
                         </motion.div>
                     ))}
+                </motion.div>
+
+                {/* Daily Work & Learning Section */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.2 }}
+                    className="mt-20"
+                >
+                    <div className="flex items-center mb-8">
+                        <span className="w-2 h-6 bg-emerald-500 mr-3 rounded-full"></span>
+                        <h3 className="text-xl font-bold font-outfit text-slate-900 dark:text-white">Daily Work &amp; Learning</h3>
+                        <span className="ml-3 text-sm text-slate-500 dark:text-slate-400">Active GitHub repositories I work on regularly</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {dailyWork.map((repo, index) => (
+                            <motion.a
+                                key={index}
+                                href={repo.gitUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                whileHover={{ y: -4 }}
+                                className="group flex flex-col bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 cursor-pointer"
+                            >
+                                <div className="flex items-start justify-between mb-4">
+                                    <div className="flex items-center space-x-3">
+                                        <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg">
+                                            {repo.type === 'Interview Prep' ? (
+                                                <FaCode className="text-emerald-600 dark:text-emerald-400 text-lg" />
+                                            ) : (
+                                                <FaBook className="text-emerald-600 dark:text-emerald-400 text-lg" />
+                                            )}
+                                        </div>
+                                        <div>
+                                            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">{repo.type}</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center space-x-2 text-slate-400 dark:text-slate-500 text-xs">
+                                        <Clock size={12} />
+                                        <span>{repo.updatedAt}</span>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center space-x-2 mb-3">
+                                    <GitBranch size={14} className="text-slate-400 dark:text-slate-500" />
+                                    <h4 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                        {repo.title}
+                                    </h4>
+                                </div>
+
+                                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5 flex-grow">
+                                    {repo.description}
+                                </p>
+
+                                <div className="flex flex-wrap gap-2 mb-5">
+                                    {repo.techStack.map((tech, i) => (
+                                        <span
+                                            key={i}
+                                            className="text-xs font-medium px-2.5 py-1 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 rounded-full border border-emerald-200 dark:border-emerald-800/50"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700/50">
+                                    <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 text-xs">
+                                        <span className="w-3 h-3 rounded-full bg-amber-400"></span>
+                                        <span>{repo.language}</span>
+                                    </div>
+                                    <div className="flex items-center space-x-1 text-slate-500 dark:text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors text-sm font-semibold">
+                                        <FaGithub size={14} />
+                                        <span>View on GitHub</span>
+                                        <ExternalLink size={12} className="ml-0.5 opacity-70" />
+                                    </div>
+                                </div>
+                            </motion.a>
+                        ))}
+                    </div>
                 </motion.div>
             </div>
 

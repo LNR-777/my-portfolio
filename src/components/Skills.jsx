@@ -24,7 +24,7 @@ const Skills = () => {
 
     return (
         <section id="skills" className="py-20 bg-slate-100 dark:bg-slate-900/50 transition-colors duration-300">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.h2 
                     initial={{ opacity: 0, y: -20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -41,22 +41,29 @@ const Skills = () => {
                     whileInView="visible"
                     viewport={{ once: true, margin: "-100px" }}
                     variants={containerVariants}
-                    className="bg-white dark:bg-slate-800/80 p-10 rounded-2xl border-t-4 border-t-sky-500 shadow-xl dark:shadow-none border border-slate-200 dark:border-slate-700/50 backdrop-blur-md transition-colors duration-300"
+                    className="bg-white dark:bg-slate-800/80 p-8 md:p-10 rounded-2xl border-t-4 border-t-sky-500 shadow-xl dark:shadow-none border border-slate-200 dark:border-slate-700/50 backdrop-blur-md transition-colors duration-300"
                 >
-                    <div className="flex flex-wrap justify-center gap-4">
-                        {skills.technical.map((skill, index) => (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {skills.technical.map((cat, index) => (
                             <motion.div
                                 variants={itemVariants}
-                                whileHover={{ scale: 1.05, y: -2 }}
-                                whileTap={{ scale: 0.95 }}
+                                whileHover={{ y: -5 }}
                                 key={index}
-                                className="group relative"
+                                className="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:border-sky-500/30 transition-all duration-300 flex flex-col group"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-r from-sky-400 to-indigo-500 rounded-lg blur opacity-0 group-hover:opacity-40 transition duration-300"></div>
-                                <div className="relative bg-slate-50 dark:bg-slate-900 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 group-hover:border-sky-500/50 flex items-center justify-center transition-all duration-300 cursor-default">
-                                    <span className="text-slate-700 dark:text-slate-300 font-medium tracking-wide group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
-                                        {skill}
-                                    </span>
+                                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                    <span className="w-1.5 h-5 bg-sky-500 mr-2 rounded-full"></span>
+                                    {cat.category}
+                                </h4>
+                                <div className="flex flex-wrap gap-2 mt-auto">
+                                    {cat.items.map((item, i) => (
+                                        <span
+                                            key={i}
+                                            className="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg border border-slate-200 dark:border-slate-700/60"
+                                        >
+                                            {item}
+                                        </span>
+                                    ))}
                                 </div>
                             </motion.div>
                         ))}
