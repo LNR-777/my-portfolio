@@ -1,7 +1,7 @@
 export const portfolioData = {
     personalInfo: {
         name: "Lakhan Reddy",
-        title: "Software Engineer (Java & Spring Boot) | Technical & Application Support",
+        title: "Software Engineer | Technical & Application Support",
         email: "lakhanreddy777@gmail.com",
         phone: "+91 87678 54849",
         location: "Pune, Maharashtra",
@@ -9,7 +9,7 @@ export const portfolioData = {
             { name: "GitHub", url: "https://github.com/LNR-777", icon: "FaGithub" },
             { name: "LinkedIn", url: "https://www.linkedin.com/in/lakhan-reddy-41104024b/", icon: "FaLinkedin" },
         ],
-        summary: "Software Engineer (2024 Computer Engineering graduate) with 8 months of internship experience building, testing, and optimizing REST APIs in Java and Spring Boot for a live learning platform. Strong hands-on foundation in Linux environments, SQL query diagnostics, Dockerized microservices (StratoShop), networking fundamentals, and Windows OS troubleshooting. Open to Software Engineering as well as Technical / Application Support roles where deep system debugging, root cause analysis (RCA), and clear communication drive reliability."
+        summary: "2024 Computer Engineering graduate with 8 months of internship experience at Profound Edutech building, testing, and optimizing REST APIs for a live learning platform. Through my internship and projects like StratoShop, I've worked across the full lifecycle—designing MySQL schemas, cutting slow query response times from ~600ms to ~150ms, securing services with JWT, and running multi-service setups in Docker and Linux. Alongside Software Engineering, I'm open to Technical and Application Support roles where hands-on debugging, networking, OS diagnostics, and clear root cause analysis matter."
     },
     experience: [
         {
@@ -148,7 +148,7 @@ export const portfolioData = {
         {
             title: "StratoShop — Microservices E-Commerce Platform",
             period: "Nov 2025 - Present",
-            roleBadge: "SDE + Production Support Showcase",
+            roleBadge: "Microservices",
             description: "Architected and built a 5-service Spring Boot microservices e-commerce platform with Spring Cloud Gateway, Eureka, JWT security, and Docker Compose.",
             techStack: ["Java", "Spring Boot", "Spring Cloud Gateway", "Eureka", "Spring Security", "Docker", "MySQL", "Linux"],
             details: [

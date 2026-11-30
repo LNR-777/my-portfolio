@@ -227,14 +227,14 @@ const Hero = () => {
 
     const lensContent = {
         sde: {
-            headline: "Java & Spring Boot Engineer",
-            pitch: "I design and build REST APIs, microservices (Spring Cloud, Eureka, JWT), and Dockerized backends—backed by 8 months of production internship experience and 75% SQL latency optimization.",
-            highlights: ["Java & Spring Boot", "Microservices", "Linux", "MySQL", "Docker"]
+            headline: "Software Engineer",
+            pitch: "2024 Computer Engineering graduate with 8 months of internship experience building and testing REST APIs for a live learning platform. From designing relational schemas and cutting slow SQL queries by 75% to containerizing a 5-service e-commerce system (StratoShop), I focus on building clean, reliable software.",
+            highlights: ["Java & Spring Boot", "REST APIs", "Linux", "MySQL", "Docker"]
         },
         support: {
             headline: "Technical & Application Support Engineer",
-            pitch: "I diagnose distributed system failures end-to-end—triaging API 503/401 errors, analyzing Linux & container logs, optimizing slow SQL queries, and troubleshooting Windows & networking issues with clear RCA.",
-            highlights: ["Linux & Log Triage", "Networking (TCP/IP, DNS)", "Windows OS Diagnostics", "SQL RCA", "Postman & curl"]
+            pitch: "I bring a developer's understanding of how applications, databases, and networks behave in production. From validating live APIs with Postman and fixing slow MySQL queries to troubleshooting Linux logs, Dockerized services, Windows OS, and TCP/IP networking, I focus on clear root cause analysis and fast resolution.",
+            highlights: ["Linux & Log Triage", "Networking (TCP/IP, DNS)", "Windows OS Diagnostics", "SQL & API Debugging", "Docker"]
         }
     };
 
