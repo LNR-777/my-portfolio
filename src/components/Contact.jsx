@@ -75,7 +75,7 @@ const Contact = () => {
                         </a>
 
                         <a
-                            href={`tel:${personalInfo.phone}`}
+                            href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
                             className="flex items-center p-6 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm dark:shadow-none group"
                         >
                             <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center text-xl mr-6 group-hover:scale-110 transition-transform">
@@ -83,7 +83,9 @@ const Contact = () => {
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Call Me</h3>
-                                <p className="text-slate-600 dark:text-slate-400">{personalInfo.phone}</p>
+                                <p className="text-slate-700 dark:text-slate-300 font-mono text-base tracking-wide">
+                                    {personalInfo.phone}
+                                </p>
                             </div>
                         </a>
                     </div>

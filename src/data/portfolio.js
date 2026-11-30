@@ -1,15 +1,15 @@
 export const portfolioData = {
     personalInfo: {
         name: "Lakhan Reddy",
-        title: "Software Engineer | Java Full Stack Developer",
+        title: "Software Engineer (Java & Spring Boot) | Technical & Application Support",
         email: "lakhanreddy777@gmail.com",
-        phone: "+918767854849",
+        phone: "+91 87678 54849",
         location: "Pune, Maharashtra",
         social: [
             { name: "GitHub", url: "https://github.com/LNR-777", icon: "FaGithub" },
             { name: "LinkedIn", url: "https://www.linkedin.com/in/lakhan-reddy-41104024b/", icon: "FaLinkedin" },
         ],
-        summary: "Software Engineer (2024 graduate) with 8 months of internship experience building and shipping REST APIs using Java and Spring Boot for a live learning platform. Strong foundation in object-oriented programming, relational databases, and full stack web fundamentals (HTML, CSS, JavaScript). Currently building a microservices-based e-commerce platform using Spring Cloud, Docker, and Spring Security. Eager to contribute across the application stack and grow within a collaborative engineering team."
+        summary: "Software Engineer (2024 Computer Engineering graduate) with 8 months of internship experience building, testing, and optimizing REST APIs in Java and Spring Boot for a live learning platform. Strong hands-on foundation in Linux environments, SQL query diagnostics, Dockerized microservices (StratoShop), networking fundamentals, and Windows OS troubleshooting. Open to Software Engineering as well as Technical / Application Support roles where deep system debugging, root cause analysis (RCA), and clear communication drive reliability."
     },
     experience: [
         {
@@ -34,10 +34,9 @@ export const portfolioData = {
     ],
     education: [
         {
-            institution: "Navsahyadri Group of Institutions, Pune",
+            institution: "Navsahyadri Group of Institute College of Engineering, Pune",
             degree: "B.E. Computer Engineering",
-            period: "2020 - 2024",
-            score: "CGPA - 7.01"
+            period: "2020 - 2024"
         },
         {
             institution: "Shree Anantpal Nutan Vidyalaya Shirur Anantpal",
@@ -81,60 +80,138 @@ export const portfolioData = {
         }
     ],
     skills: {
+        highlightedCore: [
+            { name: "Linux", tag: "CLI, Logs & Process Diagnostics" },
+            { name: "Java & Spring Boot", tag: "REST APIs & Microservices" },
+            { name: "Technical Support & RCA", tag: "Incident Triage & Debugging" },
+            { name: "MySQL", tag: "Schema & Query Optimization" },
+            { name: "Networking", tag: "TCP/IP, DNS, HTTP/S, Ports" },
+            { name: "Docker", tag: "Multi-Service Containers" }
+        ],
         categories: {
-            languages: ["Java", "SQL", "HTML", "CSS", "JavaScript"],
-            backend: ["Spring Boot", "Spring MVC", "Spring Security", "Spring Cloud Gateway", "Eureka", "RESTful APIs", "JPA/Hibernate", "JWT"],
-            database: ["MySQL", "Database Design", "Query Optimization", "Indexing"],
-            devopsAndTools: ["Docker", "Docker Compose", "GitHub Copilot", "Codex", "Postman", "Maven", "AWS EC2", "Git", "GitHub"],
-            concepts: ["Data Structures & Algorithms", "Object-Oriented Programming", "SDLC", "Design Patterns", "Microservices Architecture", "Secure Coding Practices"]
+            technicalSupportAndSystems: [
+                "Linux (CLI, Logs, Permissions, Processes)",
+                "Windows OS Troubleshooting & Diagnostics",
+                "Computer Networking (TCP/IP, DNS, HTTP/S, Ports)",
+                "Root Cause Analysis (RCA)",
+                "API Debugging (Postman / curl)",
+                "SQL Query Diagnostics (EXPLAIN & Indexing)",
+                "Docker Container Troubleshooting",
+                "Incident Documentation & Runbooks"
+            ],
+            backendAndMicroservices: [
+                "Java",
+                "Spring Boot",
+                "Spring MVC",
+                "Spring Security",
+                "Spring Cloud Gateway",
+                "Eureka Service Discovery",
+                "RESTful APIs",
+                "JPA / Hibernate",
+                "JWT Authentication"
+            ],
+            databasesAndDevOps: [
+                "MySQL",
+                "Database Design & Indexing",
+                "Docker",
+                "Docker Compose",
+                "AWS EC2",
+                "Maven",
+                "Git & GitHub",
+                "HTML / CSS / JavaScript"
+            ],
+            concepts: [
+                "Microservices Architecture",
+                "Object-Oriented Programming",
+                "Data Structures & Algorithms",
+                "SDLC",
+                "Design Patterns",
+                "Secure Coding Practices"
+            ]
         },
+        secondary: [
+            { name: "Python", note: "Scripting & Fundamentals" },
+            { name: "Excel", note: "Data Analysis & Reporting" },
+            { name: "Prompt Engineering", note: "Structured LLM Workflows" },
+            { name: "LLM & AI Basics", note: "Core Concepts & OCI AI Foundations" },
+            { name: "Data Fundamentals", note: "JSON, CSV & Relational Data" }
+        ],
         soft: [
-            "Problem Solving", "Team Collaboration", "Time Management", "Technical Documentation"
+            "Root Cause Analysis",
+            "Incident Triage & Communication",
+            "Technical Documentation",
+            "Problem Solving",
+            "Team Collaboration"
         ]
     },
     projects: [
         {
             title: "StratoShop — Microservices E-Commerce Platform",
             period: "Nov 2025 - Present",
-            description: "Architected and built a microservices-based e-commerce platform using Spring Cloud, Spring Security, and Docker.",
-            techStack: ["Java", "Spring Boot", "Spring Cloud Gateway", "Eureka", "Spring Security", "Docker", "MySQL"],
+            roleBadge: "SDE + Production Support Showcase",
+            description: "Architected and built a 5-service Spring Boot microservices e-commerce platform with Spring Cloud Gateway, Eureka, JWT security, and Docker Compose.",
+            techStack: ["Java", "Spring Boot", "Spring Cloud Gateway", "Eureka", "Spring Security", "Docker", "MySQL", "Linux"],
             details: [
-                "Architected a system with 5 independent Spring Boot services (user, product, order, API gateway, Eureka discovery), each with its own MySQL database.",
-                "Implemented Spring Cloud Gateway for centralized routing and Eureka for service discovery across all backend services.",
-                "Secured all services with JWT-based authentication via Spring Security; containerized with Docker Compose for local multi-service orchestration."
+                "Architected 5 independent Spring Boot services (user, product, order, API gateway, Eureka discovery), each with an isolated MySQL database.",
+                "Implemented Spring Cloud Gateway for centralized routing and Eureka for dynamic service discovery across backend services.",
+                "Secured all services with stateless JWT authentication via Spring Security and orchestrated local deployment with Docker Compose."
             ],
+            supportHighlights: [
+                "Gateway 503 Triage: Diagnosing service-to-service routing failures by verifying Eureka registry heartbeats, Docker network DNS, and container health.",
+                "Auth 401/403 Debugging: Tracing JWT token expiration, signing key mismatches, and Spring Security filter-chain rejections via Postman and service logs.",
+                "Container & DB Diagnostics: Inspecting `docker compose logs`, MySQL connection pool readiness, and port bindings in Linux/local environments."
+            ],
+            media: [],
             gitUrl: "https://github.com/LNR-777/StratoShop"
         },
         {
             title: "E-Commerce Web Application",
             period: "Aug 2024 - Nov 2024",
-            description: "Developed full stack backend modules for product, cart, order, and user authentication with role-based access control.",
+            roleBadge: "Backend + SQL Performance",
+            description: "Full stack backend modules for product, cart, order, and user authentication with role-based access control and indexed search.",
             techStack: ["Java", "Spring Boot", "JPA/Hibernate", "MySQL", "REST APIs"],
             details: [
-                "Developed full stack backend modules for product, cart, order, and user authentication with role-based access control.",
-                "Optimized product search with LIKE indexing — cut response time from ~600ms to ~150ms; built a normalized 6-table schema."
+                "Developed backend modules for product catalog, cart, order lifecycle, and user authentication with role-based access control.",
+                "Designed a normalized 6-table relational schema with foreign key constraints and clean entity relationships."
             ],
+            supportHighlights: [
+                "Performance RCA: Identified slow product search endpoints (~600ms) and optimized MySQL queries using indexing — cutting latency by 75% to ~150ms.",
+                "End-to-End API Validation: Built Postman test collections covering status codes (200/400/401/404/500) and payload validation."
+            ],
+            media: [],
             gitUrl: "https://github.com/LNR-777/E_commerceApplication"
         },
         {
             title: "Employee Leave Management System",
             period: "Feb 2025 - May 2025",
-            description: "Built role-based leave management system using Spring Boot, Spring Security, MySQL, and JavaMailSender.",
+            roleBadge: "RBAC + Automated Alerts",
+            description: "Role-based leave management system built with Spring Boot, Spring Security, MySQL, and automated SMTP email notifications.",
             techStack: ["Java", "Spring Boot", "Spring Security", "MySQL", "REST APIs"],
             details: [
-                "Built a role-based leave management system with separate employee and manager workflows and data isolation.",
-                "Secured the app with Spring Security (RBAC) and automated email alerts on leave status changes via JavaMailSender."
+                "Implemented separate employee and manager approval workflows with strict role-based data isolation.",
+                "Secured endpoints using Spring Security (RBAC) and automated leave status notifications via JavaMailSender."
             ],
+            supportHighlights: [
+                "SMTP & Notification Troubleshooting: Validated JavaMailSender configuration, app-password auth, and error handling for failed mail delivery.",
+                "Access Control Verification: Audited role permissions to prevent unauthorized cross-user leave approvals."
+            ],
+            media: [],
             gitUrl: "https://github.com/LNR-777/employee-leave-management"
         },
         {
             title: "ATM Simulator System",
             period: "Jun 2023 - Nov 2023",
-            description: "Created an ATM Simulator System using Core Java (Swing & AWT) and MySQL.",
+            roleBadge: "Core Java + JDBC",
+            description: "Desktop GUI banking simulator using Core Java (Swing & AWT) and MySQL for account management and transactions.",
             techStack: ["Core Java", "Swing", "AWT", "MySQL"],
             details: [
-                "Designed desktop GUI application simulating opening bank accounts, deposits, withdrawals, mini-statements, and PIN changes."
+                "Designed desktop GUI application simulating account opening, deposits, withdrawals, mini-statements, and PIN changes.",
+                "Persisted transaction history and account balances in MySQL using structured exception handling."
             ],
+            supportHighlights: [
+                "Input & State Validation: Handled invalid PIN attempts, insufficient balance edge cases, and JDBC connection exception recovery."
+            ],
+            media: [],
             gitUrl: "https://github.com/LNR-777/atmSimulator"
         }
     ],
